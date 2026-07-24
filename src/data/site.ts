@@ -11,7 +11,6 @@ export interface SiteCopy {
   navItems: NavItem[];
   aboutBio: string;
   aboutHighlights: string[];
-  nextShowId: string; // references a TourDate.id
 }
 
 // Placeholder copy — replace bio, city, and highlights with the real details.
@@ -33,5 +32,4 @@ export const site: SiteCopy = {
     "TLC Tuesdays",
     "University of South Carolina",
   ],
-  nextShowId: "t1",
 };

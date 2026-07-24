@@ -5,13 +5,19 @@ import { MusicSection } from "@/components/music/MusicSection";
 import { MediaGallery } from "@/components/media/MediaGallery";
 import { About } from "@/components/about/About";
 import { BookingFooter } from "@/components/footer/BookingFooter";
+import { getShows, getNextUpcomingShow } from "@/lib/shows";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const shows = await getShows();
+  const nextShow = getNextUpcomingShow(shows);
+
   return (
     <main>
       <Hero />
-      <NextShow />
-      <TourList />
+      <NextShow show={nextShow} />
+      <TourList shows={shows} />
       <MusicSection />
       <MediaGallery />
       <About />

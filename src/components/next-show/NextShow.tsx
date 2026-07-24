@@ -1,12 +1,10 @@
 import Image from "next/image";
-import { tourDates } from "@/data/tourDates";
-import { site } from "@/data/site";
+import type { TourDate } from "@/data/tourDates";
 import { formatShowDate } from "@/lib/utils";
 import { MaskedText } from "@/components/ui/MaskedText";
 import { TicketButton } from "@/components/ui/TicketButton";
 
-export function NextShow() {
-  const show = tourDates.find((t) => t.id === site.nextShowId) ?? tourDates[0];
+export function NextShow({ show }: { show: TourDate | null }) {
   if (!show) return null;
   const date = formatShowDate(show.date);
 

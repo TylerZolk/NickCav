@@ -10,7 +10,6 @@ export interface BookingInfo {
 export const booking: BookingInfo = {
   bookingEmail: "book@cavmusic.com",
   managementEmail: "management@cavmusic.com",
-  managementName: "Bro doesnt have a management team yet but larp",
   pressKitUrl: "https://drive.google.com/drive/folders/1sgLve6z1TFOnJGmCZA8N-BPyxTYRkcBO",
   pressKitLabel: "PRESS KIT",
 };

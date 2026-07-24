@@ -21,7 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "CAV — DJ / Producer",
   description:
-    "CAV is a Detroit-based DJ and producer. Tour dates, releases, and media.",
+    "CAV is a Columbia based DJ and producer. Show dates, releases, and media.",
 };
 
 export default function RootLayout({

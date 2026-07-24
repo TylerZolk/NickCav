@@ -1,17 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { tourDates } from "@/data/tourDates";
+import type { TourDate } from "@/data/tourDates";
 import { TourFilters, type TourFilterId } from "./TourFilters";
 import { TourRow } from "./TourRow";
 
-export function TourList() {
+export function TourList({ shows }: { shows: TourDate[] }) {
   const [filter, setFilter] = useState<TourFilterId>("all");
 
   const filtered = useMemo(() => {
-    if (filter === "all") return tourDates;
-    return tourDates.filter((t) => t.category === filter);
-  }, [filter]);
+    if (filter === "all") return shows;
+    return shows.filter((t) => t.category === filter);
+  }, [shows, filter]);
 
   return (
     <section id="tour" className="relative w-full bg-ink px-4 py-24 sm:px-6 lg:px-10">

@@ -5,8 +5,7 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-/** Desktop-only (fine pointer) cursor-follow ring. Never mounts on touch devices
- * or under reduced motion — there's no meaningful equivalent to substitute. */
+
 export function CustomCursor() {
   const reducedMotion = useReducedMotionSafe();
   const finePointer = useMediaQuery("(pointer: fine)");
