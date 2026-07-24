@@ -10,6 +10,13 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 const bgByCategory: Record<TourDate["category"], string> = {
   headline: "/images/tour/tour-headline-bg.jpg",
   festival: "/images/tour/tour-festival-bg.jpg",
+  both: "/images/tour/tour-headline-bg.jpg",
+};
+
+const categoryLabel: Record<TourDate["category"], string> = {
+  headline: "HEADLINE",
+  festival: "FESTIVAL",
+  both: "HEADLINE + FESTIVAL",
 };
 
 export function TourRow({ show }: { show: TourDate }) {
@@ -66,7 +73,7 @@ export function TourRow({ show }: { show: TourDate }) {
         </div>
 
         <div className="flex items-center gap-4 pl-[4.5rem] sm:pl-0">
-          <span className="text-tag text-[10px] uppercase text-bone-dim/70">{show.category}</span>
+          <span className="text-tag text-[10px] text-bone-dim/70">{categoryLabel[show.category]}</span>
           <TicketButton href={show.ticketUrl} status={show.ticketStatus} />
         </div>
       </div>

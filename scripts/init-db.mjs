@@ -44,10 +44,15 @@ async function run() {
         CHECK (ticket_status IN ('on-sale', 'sold-out', 'coming-soon')),
       ticket_url TEXT,
       category TEXT NOT NULL DEFAULT 'headline'
-        CHECK (category IN ('headline', 'festival'))
+        CHECK (category IN ('headline', 'festival', 'both'))
     )
   `;
   console.log('shows table ready.');
+
+  // Widen the category constraint for tables created before "both" existed.
+  // Safe/idempotent to run every time.
+  await sql`ALTER TABLE shows DROP CONSTRAINT IF EXISTS shows_category_check`;
+  await sql`ALTER TABLE shows ADD CONSTRAINT shows_category_check CHECK (category IN ('headline', 'festival', 'both'))`;
 
   const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM shows`;
   if (count > 0) {

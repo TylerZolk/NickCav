@@ -10,7 +10,7 @@ export function TourList({ shows }: { shows: TourDate[] }) {
 
   const filtered = useMemo(() => {
     if (filter === "all") return shows;
-    return shows.filter((t) => t.category === filter);
+    return shows.filter((t) => t.category === filter || t.category === "both");
   }, [shows, filter]);
 
   return (

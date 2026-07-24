@@ -6,6 +6,12 @@ import type { TourDate } from "@/data/tourDates";
 
 type ShowFormValues = Omit<TourDate, "id">;
 
+const CATEGORY_LABEL: Record<TourDate["category"], string> = {
+  headline: "HEADLINE",
+  festival: "FESTIVAL",
+  both: "HEADLINE + FESTIVAL",
+};
+
 const EMPTY_FORM: ShowFormValues = {
   date: "",
   city: "",
@@ -136,7 +142,7 @@ export function AdminDashboard({ initialShows }: { initialShows: TourDate[] }) {
                     {show.date} — {show.city}
                   </p>
                   <p className="text-tag text-xs text-bone-dim">
-                    {show.venue} &middot; {show.category.toUpperCase()} &middot; {show.ticketStatus.toUpperCase()}
+                    {show.venue} &middot; {CATEGORY_LABEL[show.category]} &middot; {show.ticketStatus.toUpperCase()}
                     {show.supportingActs && show.supportingActs.length > 0
                       ? ` · WITH ${show.supportingActs.join(", ")}`
                       : ""}
@@ -274,6 +280,7 @@ function ShowForm({
         >
           <option value="headline">Headline</option>
           <option value="festival">Festival</option>
+          <option value="both">Headline + Festival</option>
         </select>
       </div>
       <div className="sm:col-span-2">
