@@ -11,12 +11,14 @@ const bgByCategory: Record<TourDate["category"], string> = {
   headline: "/images/tour/tour-headline-bg.jpg",
   festival: "/images/tour/tour-festival-bg.jpg",
   both: "/images/tour/tour-headline-bg.jpg",
+  support: "/images/tour/tour-festival-bg.jpg",
 };
 
 const categoryLabel: Record<TourDate["category"], string> = {
   headline: "HEADLINE",
   festival: "FESTIVAL",
   both: "HEADLINE + FESTIVAL",
+  support: "SUPPORT",
 };
 
 export function TourRow({ show }: { show: TourDate }) {

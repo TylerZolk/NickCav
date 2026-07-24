@@ -10,6 +10,7 @@ const CATEGORY_LABEL: Record<TourDate["category"], string> = {
   headline: "HEADLINE",
   festival: "FESTIVAL",
   both: "HEADLINE + FESTIVAL",
+  support: "SUPPORT",
 };
 
 const EMPTY_FORM: ShowFormValues = {
@@ -281,6 +282,7 @@ function ShowForm({
           <option value="headline">Headline</option>
           <option value="festival">Festival</option>
           <option value="both">Headline + Festival</option>
+          <option value="support">Support</option>
         </select>
       </div>
       <div className="sm:col-span-2">

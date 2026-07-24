@@ -72,7 +72,7 @@ export async function deleteShow(id: string): Promise<void> {
 }
 
 const TICKET_STATUSES = new Set(["on-sale", "sold-out", "coming-soon"]);
-const CATEGORIES = new Set(["headline", "festival", "both"]);
+const CATEGORIES = new Set(["headline", "festival", "both", "support"]);
 
 /** Validates/normalizes an admin API request body into a ShowInput.
  * Returns `{ error }` instead of throwing so route handlers can turn it
@@ -90,7 +90,7 @@ export function parseShowInput(body: unknown): ShowInput | { error: string } {
     return { error: "ticketStatus must be one of on-sale, sold-out, coming-soon." };
   }
   if (typeof b.category !== "string" || !CATEGORIES.has(b.category)) {
-    return { error: "category must be headline, festival, or both." };
+    return { error: "category must be headline, festival, both, or support." };
   }
 
   const supportingActs = Array.isArray(b.supportingActs)

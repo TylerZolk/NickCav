@@ -6,6 +6,7 @@ const options = [
   { id: "all", label: "ALL SHOWS" },
   { id: "festival", label: "FESTIVALS" },
   { id: "headline", label: "HEADLINE SHOWS" },
+  { id: "support", label: "SUPPORT SHOWS" },
 ] as const;
 
 export type TourFilterId = (typeof options)[number]["id"];

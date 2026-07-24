@@ -6,5 +6,5 @@ export interface TourDate {
   supportingActs?: string[];
   ticketStatus: "on-sale" | "sold-out" | "coming-soon";
   ticketUrl?: string;
-  category: "festival" | "headline" | "both";
+  category: "festival" | "headline" | "both" | "support";
 }
