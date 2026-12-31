@@ -30,6 +30,6 @@ export const idCard = {
     credit: "Remix with GELLI",
     url: "https://soundcloud.com/nickcavmusic/t-i-justin-timberlake-dead-1",
   },
-  notice: "Parody artist card. Not issued by Pennsylvania. Not valid identification.",
+  notice: "Not A Real Id Purposes",
   machineLine: "CAV<<NICK<<<<DJ<PRODUCER<<<<PENNSYLVANIA<<<<<<<<<<<",
 };
