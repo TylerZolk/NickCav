@@ -9,13 +9,25 @@ const wave = (line: number, base: number, spread: number, phase: number) =>
     return `${i ? "L" : "M"}${i * 12.5} ${y.toFixed(1)}`;
   }).join("");
 
-const BLUE_WAVES = Array.from({ length: 18 }, (_, i) => wave(i, 250, 11, 0.26));
-const GOLD_WAVES = Array.from({ length: 14 }, (_, i) => wave(i, 440, 12, -0.31));
+const BLUE_WAVES = Array.from({ length: 16 }, (_, i) => wave(i, 240, 11, 0.26));
+const GOLD_WAVES = Array.from({ length: 12 }, (_, i) => wave(i, 440, 12, -0.31));
 
-/** Pennsylvania's keystone, in a 100 x 100 box. */
+/** Pastel shards bursting out from behind the record. */
+const BURST_COLORS = ["#f4b9b6", "#b5dcef", "#f8e6b0", "#f1c4d2", "#c6e6ee", "#fbeed0"];
+const BURST_ANGLES = seededValues("nick-cav-burst", 18, -5, 5).map((jitter, i) => i * 20 + jitter);
+const BURST = BURST_ANGLES.map((from, i) => {
+  const to = i === BURST_ANGLES.length - 1 ? BURST_ANGLES[0] + 360 : BURST_ANGLES[i + 1];
+  const point = (deg: number) => {
+    const rad = (deg * Math.PI) / 180;
+    return `${(690 + 1100 * Math.cos(rad)).toFixed(1)} ${(320 + 1100 * Math.sin(rad)).toFixed(1)}`;
+  };
+  return { d: `M690 320L${point(from)}L${point(to)}Z`, fill: BURST_COLORS[i % BURST_COLORS.length] };
+});
+
 const KEYSTONE = "M4 6H96L90 31H85L77 94H23L15 31H10Z";
 
-export function Guilloche({ className = "" }: { className?: string }) {
+/** Card background: pastel burst, fine wave lines, and a faint record. */
+export function Backdrop({ className = "", record = false }: { className?: string; record?: boolean }) {
   return (
     <svg
       aria-hidden
@@ -23,34 +35,44 @@ export function Guilloche({ className = "" }: { className?: string }) {
       preserveAspectRatio="xMidYMid slice"
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
     >
-      <g fill="none" strokeWidth="0.9">
-        {BLUE_WAVES.map((d) => (
-          <path key={d} d={d} stroke="#2f77b4" strokeOpacity="0.28" />
-        ))}
-        {GOLD_WAVES.map((d) => (
-          <path key={d} d={d} stroke="#b5851a" strokeOpacity="0.3" />
-        ))}
-        {/* Nested keystones, centred behind the names */}
-        {Array.from({ length: 9 }, (_, i) => (
-          <path
-            key={i}
-            d={KEYSTONE}
-            transform={`translate(${570 - i * 21} ${330 - i * 21}) scale(${(0.6 + i * 0.42).toFixed(2)})`}
-            vectorEffect="non-scaling-stroke"
-            stroke="#14365f"
-            strokeOpacity="0.1"
-          />
+      <defs>
+        <linearGradient id="record-ink" x1="0" x2="1">
+          <stop offset="0" stopColor="#3f8fc0" />
+          <stop offset="0.55" stopColor="#7fb0b5" />
+          <stop offset="1" stopColor="#d9a62e" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="630" fill="#fdf8ee" />
+      <g fillOpacity="0.36">
+        {BURST.map((shard) => (
+          <path key={shard.d} d={shard.d} fill={shard.fill} />
         ))}
       </g>
+      <g fill="none" strokeWidth="0.8">
+        {BLUE_WAVES.map((d) => (
+          <path key={d} d={d} stroke="#2f77b4" strokeOpacity="0.2" />
+        ))}
+        {GOLD_WAVES.map((d) => (
+          <path key={d} d={d} stroke="#c0605f" strokeOpacity="0.16" />
+        ))}
+      </g>
+      {record && (
+        <g fill="none" stroke="url(#record-ink)" strokeOpacity="0.5">
+          {Array.from({ length: 19 }, (_, i) => (
+            <circle key={i} cx="722" cy="262" r={52 + i * 5} strokeWidth={i % 6 === 0 ? 2.4 : 1.1} />
+          ))}
+          <circle cx="722" cy="262" r="8" strokeWidth="2.4" />
+        </g>
+      )}
     </svg>
   );
 }
 
-/** Navy and gold keystone badge. */
+/** Keystone badge reading "DJ". */
 export function KeystoneBadge({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" className={className}>
-      <path d={KEYSTONE} fill="#14365f" stroke="#14365f" strokeWidth="5" strokeLinejoin="round" />
+      <path d={KEYSTONE} fill="#1f3a7a" stroke="#1f3a7a" strokeWidth="5" strokeLinejoin="round" />
       <path
         d={KEYSTONE}
         transform="translate(6 6) scale(0.88)"
@@ -59,8 +81,8 @@ export function KeystoneBadge({ className = "" }: { className?: string }) {
         strokeWidth="2.6"
         strokeLinejoin="round"
       />
-      <text x="50" y="65" textAnchor="middle" fill="#f2c230" fontSize="37" fontWeight="900" letterSpacing="-1">
-        PA
+      <text x="50" y="66" textAnchor="middle" fill="#f2c230" fontSize="38" fontWeight="900">
+        DJ
       </text>
     </svg>
   );

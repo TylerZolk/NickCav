@@ -2,7 +2,7 @@ import { idCard, sections, type SectionId } from "@/data/idCard";
 import { site } from "@/data/site";
 import type { TourDate } from "@/data/tourDates";
 import { LogoMark } from "@/components/ui/LogoMark";
-import { Barcode, Guilloche } from "./SecurityPrint";
+import { Backdrop, Barcode } from "./SecurityPrint";
 import { Panel } from "./panels";
 
 const STRIPE_LINK =
@@ -10,8 +10,8 @@ const STRIPE_LINK =
 
 export function CardBack({ section, shows }: { section: SectionId | null; shows: TourDate[] }) {
   return (
-    <div className="relative isolate flex h-full flex-col bg-[linear-gradient(105deg,#ebf2f8,#f5f5f2_55%,#fbf1d3)] text-id-text">
-      <Guilloche className="-z-10 opacity-45" />
+    <div className="relative isolate flex h-full flex-col bg-[#fdfbf6] text-id-text">
+      <Backdrop className="-z-10 opacity-40" />
 
       {/* The magnetic stripe is the menu */}
       <nav

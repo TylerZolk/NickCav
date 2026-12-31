@@ -9,8 +9,9 @@ export const sections = [
 
 export type SectionId = (typeof sections)[number]["id"];
 
-// A parody of a Pennsylvania license, not a replica. Keep it that way: no state
-// seal or agency branding, no birth date or license number, and keep the notice.
+// A parody in the style of a Pennsylvania license, not a replica. Keep it that way:
+// no state script logo, coat of arms, state outline or gold star, no birth date or
+// license number, and keep the notice and the PARODY mark on the photo.
 export const idCard = {
   state: "Pennsylvania",
   title: "Driver's License",
