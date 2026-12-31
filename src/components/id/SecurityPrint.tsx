@@ -10,17 +10,10 @@ const wave = (line: number, base: number, spread: number, phase: number) =>
   }).join("");
 
 const BLUE_WAVES = Array.from({ length: 18 }, (_, i) => wave(i, 250, 11, 0.26));
-const PINK_WAVES = Array.from({ length: 14 }, (_, i) => wave(i, 440, 12, -0.31));
+const GOLD_WAVES = Array.from({ length: 14 }, (_, i) => wave(i, 440, 12, -0.31));
 
-const rosette = (petals: number, inner: number, turns: number) =>
-  Array.from({ length: 721 }, (_, i) => {
-    const t = (i / 720) * Math.PI * 2 * turns;
-    const r = 34 + inner * Math.cos((petals / turns) * t);
-    return `${i ? "L" : "M"}${(50 + r * Math.cos(t)).toFixed(1)} ${(50 + r * Math.sin(t)).toFixed(1)}`;
-  }).join("");
-
-const ROSETTE_OUTER = rosette(37, 12, 3);
-const ROSETTE_INNER = rosette(23, 22, 4);
+/** Pennsylvania's keystone, in a 100 x 100 box. */
+const KEYSTONE = "M4 6H96L90 31H85L77 94H23L15 31H10Z";
 
 export function Guilloche({ className = "" }: { className?: string }) {
   return (
@@ -34,31 +27,41 @@ export function Guilloche({ className = "" }: { className?: string }) {
         {BLUE_WAVES.map((d) => (
           <path key={d} d={d} stroke="#2f77b4" strokeOpacity="0.28" />
         ))}
-        {PINK_WAVES.map((d) => (
-          <path key={d} d={d} stroke="#c2557f" strokeOpacity="0.22" />
+        {GOLD_WAVES.map((d) => (
+          <path key={d} d={d} stroke="#b5851a" strokeOpacity="0.3" />
+        ))}
+        {/* Nested keystones, centred behind the names */}
+        {Array.from({ length: 9 }, (_, i) => (
+          <path
+            key={i}
+            d={KEYSTONE}
+            transform={`translate(${570 - i * 21} ${330 - i * 21}) scale(${(0.6 + i * 0.42).toFixed(2)})`}
+            vectorEffect="non-scaling-stroke"
+            stroke="#14365f"
+            strokeOpacity="0.1"
+          />
         ))}
       </g>
     </svg>
   );
 }
 
-/** Official-looking seal: a guilloche rosette around a record. */
-export function Seal({ className = "" }: { className?: string }) {
+/** Navy and gold keystone badge. */
+export function KeystoneBadge({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" className={className}>
-      <g fill="none" stroke="currentColor">
-        <circle cx="50" cy="50" r="48.5" strokeWidth="1.6" />
-        <path d={ROSETTE_OUTER} strokeWidth="0.45" />
-        <path d={ROSETTE_INNER} strokeWidth="0.35" strokeOpacity="0.7" />
-      </g>
-      <circle cx="50" cy="50" r="19" fill="currentColor" />
-      <g fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="0.5">
-        <circle cx="50" cy="50" r="16" />
-        <circle cx="50" cy="50" r="13" />
-        <circle cx="50" cy="50" r="10" />
-      </g>
-      <circle cx="50" cy="50" r="6.5" fill="#fff" />
-      <circle cx="50" cy="50" r="1.6" fill="currentColor" />
+      <path d={KEYSTONE} fill="#14365f" stroke="#14365f" strokeWidth="5" strokeLinejoin="round" />
+      <path
+        d={KEYSTONE}
+        transform="translate(6 6) scale(0.88)"
+        fill="none"
+        stroke="#f2c230"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+      <text x="50" y="65" textAnchor="middle" fill="#f2c230" fontSize="37" fontWeight="900" letterSpacing="-1">
+        PA
+      </text>
     </svg>
   );
 }

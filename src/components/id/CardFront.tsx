@@ -2,7 +2,7 @@ import Image from "next/image";
 import { idCard, sections, type SectionId } from "@/data/idCard";
 import type { TourDate } from "@/data/tourDates";
 import { formatShowDate } from "@/lib/utils";
-import { GoldRecord, Guilloche, Seal } from "./SecurityPrint";
+import { GoldRecord, Guilloche, KeystoneBadge } from "./SecurityPrint";
 
 const PORTRAIT = "/images/id/nick-id-portrait.jpg";
 const LABEL = "text-[max(10px,1.15cqw)] font-medium uppercase leading-tight text-id-navy";
@@ -63,14 +63,15 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
   const small = "text-[max(12px,1.6cqw)] font-bold leading-tight";
 
   return (
-    <div className="relative isolate flex h-full flex-col bg-[linear-gradient(105deg,#cfe3f1_0%,#e4e9f2_34%,#f3e2e6_66%,#f4dfc8_100%)] text-id-text">
+    <div className="relative isolate flex h-full flex-col bg-[linear-gradient(105deg,#c3dbf0_0%,#dfe9f1_36%,#f5efd9_70%,#f6dc93_100%)] text-id-text">
       <Guilloche className="-z-10" />
 
       <header className="flex items-center gap-[2.4cqw] px-[4cqw] pt-[4cqw] md:gap-[1.4cqw] md:px-[3cqw] md:pt-[1.9cqw]">
-        <Seal className="w-[13cqw] shrink-0 text-id-navy md:w-[8cqw]" />
-        <p className="text-[10.6cqw] font-black uppercase leading-none tracking-[-0.02em] text-id-navy md:text-[6.6cqw]">
-          {idCard.title}
-        </p>
+        <KeystoneBadge className="w-[13cqw] shrink-0 md:w-[8cqw]" />
+        <div className="uppercase text-id-navy">
+          <p className="text-[7.9cqw] font-black leading-[0.95] tracking-[-0.01em] md:text-[5.2cqw]">{idCard.state}</p>
+          <p className="mt-[0.8cqw] text-[5.1cqw] font-bold leading-none md:mt-[0.4cqw] md:text-[2.7cqw]">{idCard.title}</p>
+        </div>
         <GoldRecord className="ml-auto w-[10cqw] shrink-0 md:w-[5.6cqw]" />
       </header>
 
@@ -179,7 +180,7 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
         </div>
       </div>
 
-      <p className="px-[4cqw] pb-[3cqw] text-[10px] leading-tight text-id-navy/85 md:px-[3cqw] md:pb-[1.3cqw] md:text-[max(10px,1cqw)]">
+      <p className="px-[4cqw] pb-[3cqw] text-[10px] font-semibold leading-tight text-id-text md:px-[3cqw] md:pb-[1.3cqw] md:text-[max(10px,1cqw)]">
         {idCard.notice}
       </p>
     </div>

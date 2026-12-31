@@ -10,7 +10,7 @@ const STRIPE_LINK =
 
 export function CardBack({ section, shows }: { section: SectionId | null; shows: TourDate[] }) {
   return (
-    <div className="relative isolate flex h-full flex-col bg-[linear-gradient(105deg,#eef4f8,#f4f3f6_55%,#f8f0e8)] text-id-text">
+    <div className="relative isolate flex h-full flex-col bg-[linear-gradient(105deg,#ebf2f8,#f5f5f2_55%,#fbf1d3)] text-id-text">
       <Guilloche className="-z-10 opacity-45" />
 
       {/* The magnetic stripe is the menu */}

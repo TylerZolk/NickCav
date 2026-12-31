@@ -9,10 +9,11 @@ export const sections = [
 
 export type SectionId = (typeof sections)[number]["id"];
 
-// No issuing agency on purpose: the card should look official without copying
-// any real government's ID.
+// A parody of a Pennsylvania license, not a replica. Keep it that way: no state
+// seal or agency branding, no birth date or license number, and keep the notice.
 export const idCard = {
-  title: "DJ License",
+  state: "Pennsylvania",
+  title: "Driver's License",
   lastName: "Cav",
   firstName: "Nick",
   handle: "@nick.cav",
@@ -20,6 +21,6 @@ export const idCard = {
   home: "Columbia, SC",
   endorsement: "Red Bull Turn It Up Champion",
   restriction: "No soft landings",
-  notice: "Artist card. Not valid as government identification.",
+  notice: "Parody artist card. Not issued by Pennsylvania. Not valid identification.",
   machineLine: "CAV<<NICK<<<<DJ<PRODUCER<<<<COLUMBIA<SC<<<<<<<<<<<<",
 };
