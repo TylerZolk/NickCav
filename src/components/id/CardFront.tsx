@@ -105,8 +105,8 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
               fill
               preload
               decoding="sync"
-              sizes="(max-width: 767px) 48vw, 400px"
-              className="origin-[50%_30%] scale-[1.24] object-cover object-top"
+              sizes="(max-width: 767px) 54vw, 460px"
+              className="origin-[50%_20%] scale-[1.45] object-cover object-top"
             />
             <span className="absolute bottom-0 right-0 bg-white/90 px-2 py-1 leading-tight transition-colors group-hover:bg-white">
               <Destination label={sectionLabel("media")} />
