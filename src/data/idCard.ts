@@ -30,6 +30,6 @@ export const idCard = {
     credit: "Remix with GELLI",
     url: "https://soundcloud.com/nickcavmusic/t-i-justin-timberlake-dead-1",
   },
-  notice: "Not A Real Id Purposes",
+  notice: "Not for Real ID Purposes",
   machineLine: "CAV<<NICK<<<<DJ<PRODUCER<<<<PENNSYLVANIA<<<<<<<<<<<",
 };
