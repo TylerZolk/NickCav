@@ -9,8 +9,32 @@ const wave = (line: number, base: number, spread: number, phase: number) =>
     return `${i ? "L" : "M"}${i * 12.5} ${y.toFixed(1)}`;
   }).join("");
 
-const BLUE_WAVES = Array.from({ length: 16 }, (_, i) => wave(i, 240, 11, 0.26));
-const GOLD_WAVES = Array.from({ length: 12 }, (_, i) => wave(i, 440, 12, -0.31));
+const BLUE_WAVES = Array.from({ length: 16 }, (_, i) => wave(i, 170, 9, 0.26));
+
+/** Allegheny ridges along the bottom, back to front, each filled with contour lines. */
+const ridgeY = (x: number, base: number, height: number, phase: number) =>
+  base -
+  height * (0.6 * Math.abs(Math.sin(x / 170 + phase)) + 0.28 * Math.abs(Math.sin(x / 61 + phase * 2.1)) + 0.12 * Math.sin(x / 23 + phase * 3.7));
+const RIDGES = [
+  { base: 470, height: 95, phase: 0.6, ink: "#4f93c4" },
+  { base: 530, height: 80, phase: 2.4, ink: "#5a9c9a" },
+  { base: 590, height: 62, phase: 4.3, ink: "#c98f3c" },
+].map(({ base, height, phase, ink }) => {
+  const contour = (drop: number) =>
+    Array.from({ length: 101 }, (_, i) => `${i ? "L" : "M"}${i * 10} ${(ridgeY(i * 10, base, height, phase) + drop).toFixed(1)}`).join("");
+  return { ink, area: `${contour(0)}L1000 640L0 640Z`, lines: Array.from({ length: 9 }, (_, i) => contour(i * 7)) };
+});
+
+/** Woven rosette around the record. */
+const ROSETTE = Array.from({ length: 6 }, (_, ring) =>
+  Array.from({ length: 181 }, (_, i) => {
+    const a = (i * Math.PI) / 90;
+    const r = 176 + 20 * Math.sin(12 * a + (ring * Math.PI) / 3);
+    return `${i ? "L" : "M"}${(722 + r * Math.cos(a)).toFixed(1)} ${(262 + r * Math.sin(a)).toFixed(1)}`;
+  }).join("") + "Z",
+);
+
+const FINE_PRINT = "PARODY · NOT A VALID ID · NICK CAV · ".repeat(14);
 
 /** Pastel shards bursting out from behind the record. */
 const BURST_COLORS = ["#f4b9b6", "#b5dcef", "#f8e6b0", "#f1c4d2", "#c6e6ee", "#fbeed0"];
@@ -24,9 +48,11 @@ const BURST = BURST_ANGLES.map((from, i) => {
   return { d: `M690 320L${point(from)}L${point(to)}Z`, fill: BURST_COLORS[i % BURST_COLORS.length] };
 });
 
-const KEYSTONE = "M4 6H96L90 31H85L77 94H23L15 31H10Z";
+const KEYSTONE = "M3 8H97L89 36H81L76 94H24L19 36H11Z";
 
-/** Card background: pastel burst, fine wave lines, and a faint record. */
+/** Card background, drawn for this site: pastel burst, fine waves, ridges,
+ * and a faint record. The fine print says it's a parody, so the artwork can't be
+ * reused without it. */
 export function Backdrop({ className = "", record = false }: { className?: string; record?: boolean }) {
   return (
     <svg
@@ -52,12 +78,27 @@ export function Backdrop({ className = "", record = false }: { className?: strin
         {BLUE_WAVES.map((d) => (
           <path key={d} d={d} stroke="#2f77b4" strokeOpacity="0.2" />
         ))}
-        {GOLD_WAVES.map((d) => (
-          <path key={d} d={d} stroke="#c0605f" strokeOpacity="0.16" />
+      </g>
+      {RIDGES.map(({ ink, area, lines }) => (
+        <g key={ink} stroke={ink} strokeWidth="0.9" strokeOpacity="0.3" fill="none">
+          <path d={area} fill={ink} fillOpacity="0.15" stroke="none" />
+          {lines.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+      ))}
+      <g fill="#1f3a7a" fillOpacity="0.3" fontSize="7" fontWeight="600">
+        {[404, 481, 573, 623].map((y, i) => (
+          <text key={y} x={i * -46} y={y}>
+            {FINE_PRINT}
+          </text>
         ))}
       </g>
       {record && (
         <g fill="none" stroke="url(#record-ink)" strokeOpacity="0.5">
+          {ROSETTE.map((d) => (
+            <path key={d} d={d} strokeWidth="0.8" />
+          ))}
           {Array.from({ length: 19 }, (_, i) => (
             <circle key={i} cx="722" cy="262" r={52 + i * 5} strokeWidth={i % 6 === 0 ? 2.4 : 1.1} />
           ))}
@@ -81,7 +122,7 @@ export function KeystoneBadge({ className = "" }: { className?: string }) {
         strokeWidth="2.6"
         strokeLinejoin="round"
       />
-      <text x="50" y="66" textAnchor="middle" fill="#f2c230" fontSize="38" fontWeight="900">
+      <text x="50" y="73" textAnchor="middle" fill="#f2c230" fontSize="32" fontWeight="900">
         DJ
       </text>
     </svg>

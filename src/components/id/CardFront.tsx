@@ -77,19 +77,11 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
       <Backdrop record className="-z-10" />
 
       <div className="flex h-full flex-col px-[4.4cqw] pb-[3.4cqw] pt-[5cqw] md:block md:p-0">
-        {/* Name plate: the logo handwriting, where a state's name would go */}
-        <div className="relative w-[62cqw] md:absolute md:left-[4.4cqw] md:top-[4.3cqw] md:w-[40cqw]">
-          <div className="h-[11cqw] bg-id-navy md:h-[7.4cqw]" />
-          <div
-            role="img"
-            aria-label="Nick Cav"
-            className="absolute left-[2.5%] top-1/2 w-[98%] -translate-y-[62%] -rotate-[3deg] [filter:drop-shadow(0_0.35cqw_0_#10224d)_drop-shadow(0.25cqw_0_0_#10224d)_drop-shadow(-0.2cqw_-0.15cqw_0_#10224d)]"
-          >
-            <div className="aspect-[697/118] bg-[linear-gradient(#fffdf4,#f6dfa6)] [mask-image:url(/images/id/signature.png)] [mask-size:100%_100%]" />
-          </div>
-        </div>
+        <p className="flex h-[11cqw] w-[62cqw] items-center justify-center bg-id-navy text-[8.4cqw] font-extrabold leading-none tracking-[-0.02em] text-[#fff6df] md:absolute md:left-[4.4cqw] md:top-[4.3cqw] md:h-[7.4cqw] md:w-[40cqw] md:text-[5.5cqw]">
+          {idCard.state}
+        </p>
         <p className="mt-[1.2cqw] text-[3.3cqw] font-bold text-id-navy md:absolute md:right-[55.6cqw] md:top-[11.9cqw] md:mt-0 md:text-[1.65cqw]">
-          {idCard.class}, {idCard.state}
+          {idCard.shortNotice}
         </p>
         <p className="mt-[2cqw] text-[7cqw] font-extrabold uppercase leading-none text-id-navy md:absolute md:right-[4.4cqw] md:top-[3.9cqw] md:mt-0 md:text-[4.05cqw]">
           {idCard.title}

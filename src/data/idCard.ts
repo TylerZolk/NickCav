@@ -10,8 +10,9 @@ export const sections = [
 export type SectionId = (typeof sections)[number]["id"];
 
 // A parody in the style of a Pennsylvania license, not a replica. Keep it that way:
-// no state script logo, coat of arms, state outline or gold star, no birth date or
-// license number, and keep the notice and the PARODY mark on the photo.
+// the state name is set in the site's own font, the background is original artwork, and
+// there is no state script logo, coat of arms, state outline, gold star, birth date or
+// license number. Keep both notices and the PARODY mark on the photo.
 export const idCard = {
   state: "Pennsylvania",
   title: "Driver's License",
@@ -19,9 +20,10 @@ export const idCard = {
   firstName: "Nick",
   handle: "@nick.cav",
   class: "DJ / Producer",
-  home: "Columbia, SC",
+  home: "Pennsylvania",
   endorsement: "Red Bull Turn It Up Champion",
   restriction: "No soft landings",
+  shortNotice: "Parody. Not a valid ID.",
   notice: "Parody artist card. Not issued by Pennsylvania. Not valid identification.",
-  machineLine: "CAV<<NICK<<<<DJ<PRODUCER<<<<COLUMBIA<SC<<<<<<<<<<<<",
+  machineLine: "CAV<<NICK<<<<DJ<PRODUCER<<<<PENNSYLVANIA<<<<<<<<<<<",
 };
