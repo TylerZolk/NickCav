@@ -11,6 +11,13 @@
   --color-flash-blue: #3fc7ff;
   --color-flash-white: #ffffff;
 
+  /* ID card homepage */
+  --color-id-navy: #14365f;
+  --color-id-red: #b01e2e;
+  --color-id-text: #14171c;
+  --font-id: var(--font-public-sans), system-ui, sans-serif;
+  --font-id-mono: var(--font-overpass-mono), ui-monospace, monospace;
+
   --font-display: var(--font-anton), "Arial Narrow", sans-serif;
   --font-sans: var(--font-grotesk), system-ui, sans-serif;
 
@@ -26,6 +33,21 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ID card homepage: the mottled blue backdrop of a license photo */
+html:has(.id-site),
+body:has(.id-site) {
+  background: #3f78a8;
+}
+
+.id-site {
+  background: radial-gradient(ellipse 75% 70% at 50% 42%, #7fadd0 0%, #4f88b6 48%, #2f6594 100%);
+}
+
+.id-site ::selection {
+  background: var(--color-id-navy);
+  color: #fff;
 }
 
 body {

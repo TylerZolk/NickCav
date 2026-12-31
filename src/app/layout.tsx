@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
-import { Anton, Space_Grotesk } from "next/font/google";
+import { Anton, Overpass_Mono, Public_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MotionPrefsProvider } from "@/lib/motion-prefs";
-import { GrainOverlay } from "@/components/layout/GrainOverlay";
-import { CustomCursor } from "@/components/layout/CustomCursor";
-import { IntroLoader } from "@/components/layout/IntroLoader";
-import { Nav } from "@/components/layout/Nav";
 
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
+});
+
+const overpassMono = Overpass_Mono({
+  variable: "--font-overpass-mono",
+  subsets: ["latin"],
+  preload: false,
+});
+
+// Used by the admin pages only, so they aren't preloaded for visitors.
 const anton = Anton({
   variable: "--font-anton",
   weight: "400",
   subsets: ["latin"],
+  preload: false,
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-grotesk",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -30,15 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${spaceGrotesk.variable}`}>
+    <html
+      lang="en"
+      className={`${publicSans.variable} ${overpassMono.variable} ${anton.variable} ${spaceGrotesk.variable}`}
+    >
       <body className="min-h-screen bg-ink text-bone antialiased">
-        <MotionPrefsProvider>
-          <IntroLoader />
-          <GrainOverlay />
-          <CustomCursor />
-          <Nav />
-          {children}
-        </MotionPrefsProvider>
+        <MotionPrefsProvider>{children}</MotionPrefsProvider>
       </body>
     </html>
   );

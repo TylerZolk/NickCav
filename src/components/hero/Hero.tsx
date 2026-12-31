@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import type { TourDate } from "@/data/tourDates";
+import { site } from "@/data/site";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
-import { IdCard } from "./IdCard";
+import { LogoMark } from "@/components/ui/LogoMark";
 
-export function Hero({ nextShow }: { nextShow: TourDate | null }) {
+export function Hero() {
   const reducedMotion = useReducedMotionSafe();
   const sectionRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
@@ -45,21 +45,20 @@ export function Hero({ nextShow }: { nextShow: TourDate | null }) {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-ink px-4 pb-12 pt-28 md:pt-32"
+      className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-ink"
     >
       <motion.div className="absolute inset-0" style={{ y: imageY, scale: imageScale }}>
         <Image
           src="/images/hero/hero-main.jpg"
           alt="NICK CAV, arms raised, facing a packed crowd mid-set"
           fill
-          preload
+          priority
           sizes="100vw"
           className="object-cover object-[65%_20%] sm:object-[50%_15%]"
         />
       </motion.div>
 
       {/* Legibility gradients */}
-      <div className="absolute inset-0 bg-ink/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/60" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-transparent to-transparent" />
 
@@ -74,7 +73,21 @@ export function Hero({ nextShow }: { nextShow: TourDate | null }) {
         }}
       />
 
-      <IdCard nextShow={nextShow} />
+      {/* Top-left supporting copy */}
+      <div className="absolute left-4 top-16 z-10 sm:left-6 sm:top-20">
+        <p className="text-tag text-[11px] text-bone/80 sm:text-xs">{site.tagline}</p>
+        <p className="text-tag mt-1 text-[11px] text-acid sm:text-xs">{site.baseCity}</p>
+      </div>
+
+      {/* Enormous wordmark. Capped near the PNG's native 888px width so it
+          stays sharp on large screens. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[10%] flex justify-center px-4 drop-shadow-[0_8px_40px_rgba(0,0,0,0.55)] sm:bottom-[12%]">
+        <LogoMark
+          preload
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 78vw, (max-width: 1450px) 62vw, 900px"
+          className="w-[92vw] max-w-[900px] sm:w-[78vw] lg:w-[62vw]"
+        />
+      </div>
     </section>
   );
 }

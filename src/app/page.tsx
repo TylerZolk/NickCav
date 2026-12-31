@@ -1,27 +1,15 @@
-import { Hero } from "@/components/hero/Hero";
-import { NextShow } from "@/components/next-show/NextShow";
-import { TourList } from "@/components/tour/TourList";
-import { MusicSection } from "@/components/music/MusicSection";
-import { MediaGallery } from "@/components/media/MediaGallery";
-import { About } from "@/components/about/About";
-import { BookingFooter } from "@/components/footer/BookingFooter";
-import { getShows, getNextUpcomingShow } from "@/lib/shows";
+import type { Viewport } from "next";
+import { IdSite } from "@/components/id/IdSite";
+import { getShows } from "@/lib/shows";
 
 export const revalidate = 3600;
 
-export default async function Home() {
-  const shows = await getShows();
-  const nextShow = getNextUpcomingShow(shows);
+export const viewport: Viewport = { themeColor: "#3f78a8" };
 
-  return (
-    <main>
-      <Hero nextShow={nextShow} />
-      <NextShow show={nextShow} />
-      <TourList shows={shows} />
-      <MusicSection />
-      <MediaGallery />
-      <About />
-      <BookingFooter />
-    </main>
-  );
+export default async function Home() {
+  // Compare against the date on the East Coast, so tonight's show stays listed.
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const shows = (await getShows()).filter((show) => show.date >= today);
+
+  return <IdSite shows={shows} />;
 }
