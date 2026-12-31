@@ -22,6 +22,8 @@ export const idCard = {
   firstName: "Nick",
   handle: "@nick.cav",
   class: "DJ / Producer",
+  endorsements: "None",
+  restrictions: "None",
   // Newest upload on soundcloud.com/nickcavmusic. Update by hand when a new one goes up.
   latestTrack: {
     title: "Dead and Gone",

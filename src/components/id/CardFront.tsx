@@ -126,7 +126,7 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
           </div>
         </div>
 
-        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[29.8cqw] md:mt-0 md:w-[45cqw] md:gap-[0.8cqw]">
+        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[29.8cqw] md:mt-0 md:w-[45cqw] md:gap-[0.5cqw]">
           <Row code="4b" label="Next show" size="md" to="shows">
             {nextShow ? (
               <>
@@ -139,12 +139,18 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
               "Dates TBA"
             )}
           </Row>
+          <Row code="4a" label="Latest" size="sm" external={{ href: idCard.latestTrack.url, label: "SoundCloud" }}>
+            {idCard.latestTrack.title}
+            <span className="block">{idCard.latestTrack.credit}</span>
+          </Row>
           <Row code="9" label="Class" size="sm">
             {idCard.class}
           </Row>
-          <Row code="9a" label="Latest" size="sm" external={{ href: idCard.latestTrack.url, label: "SoundCloud" }}>
-            {idCard.latestTrack.title}
-            <span className="block">{idCard.latestTrack.credit}</span>
+          <Row code="9a" label="End" size="sm">
+            {idCard.endorsements}
+          </Row>
+          <Row code="12" label="Restr" size="sm">
+            {idCard.restrictions}
           </Row>
         </div>
 
