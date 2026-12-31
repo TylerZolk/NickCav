@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import { LogoMark } from "@/components/ui/LogoMark";
 
 const SESSION_KEY = "cav-intro-seen";
 
-/** One-time (per session) loading moment: the chrome wordmark flickers/locks
+/** One-time (per session) loading moment: the tape wordmark flickers/locks
  * into focus before the hero settles.
  *
  * Reads `matchMedia` directly (once, on mount) rather than via the shared
@@ -47,7 +47,7 @@ export function IntroLoader() {
           transition={{ duration: 0.4 }}
         >
           <motion.div
-            className="relative aspect-[16/9] w-[50vw] max-w-[420px]"
+            className="w-[70vw] max-w-[480px]"
             initial={{ opacity: 0, scale: 1.15, filter: "blur(10px)" }}
             animate={{
               opacity: [0, 1, 0.35, 1, 0.55, 1],
@@ -60,14 +60,7 @@ export function IntroLoader() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            <Image
-              src="/images/logo/cav-logo-chrome.png"
-              alt="CAV"
-              fill
-              priority
-              sizes="(max-width: 640px) 50vw, 420px"
-              className="object-contain"
-            />
+            <LogoMark sizes="(max-width: 686px) 70vw, 480px" />
           </motion.div>
         </motion.div>
       )}

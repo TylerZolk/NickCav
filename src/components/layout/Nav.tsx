@@ -14,8 +14,8 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6">
-        <a href="#top" className="relative h-8 w-16 sm:h-9 sm:w-20">
-          <LogoMark className="h-full w-full" priority />
+        <a href="#top" className="block">
+          <LogoMark className="w-[120px] sm:w-[156px]" preload />
         </a>
 
         <nav className="hidden items-center gap-1 border border-bone/15 bg-ink/70 px-1 py-1 backdrop-blur-sm md:flex">

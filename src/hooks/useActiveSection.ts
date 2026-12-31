@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 export function useActiveSection(sectionIds: string[]) {
   const [activeId, setActiveId] = useState("");
+  const [atPageEnd, setAtPageEnd] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,5 +25,20 @@ export function useActiveSection(sectionIds: string[]) {
     return () => observer.disconnect();
   }, [sectionIds]);
 
-  return activeId;
+  // The last section can be too short to ever reach the observer's mid-screen
+  // band, so being scrolled to the very bottom counts as being in it.
+  useEffect(() => {
+    const update = () => {
+      const { scrollHeight } = document.documentElement;
+      setAtPageEnd(window.scrollY > 0 && window.scrollY + window.innerHeight >= scrollHeight - 2);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return atPageEnd ? (sectionIds.at(-1) ?? activeId) : activeId;
 }

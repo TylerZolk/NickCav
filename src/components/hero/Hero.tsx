@@ -50,7 +50,7 @@ export function Hero() {
       <motion.div className="absolute inset-0" style={{ y: imageY, scale: imageScale }}>
         <Image
           src="/images/hero/hero-main.jpg"
-          alt="CAV, arms raised, facing a packed crowd mid-set"
+          alt="NICK CAV, arms raised, facing a packed crowd mid-set"
           fill
           priority
           sizes="100vw"
@@ -79,14 +79,13 @@ export function Hero() {
         <p className="text-tag mt-1 text-[11px] text-acid sm:text-xs">{site.baseCity}</p>
       </div>
 
-      {/* Enormous wordmark, cropped by viewport edges. The drop-shadow lives on
-          this wrapper (not on the mix-blend-screen element itself) — filter and
-          mix-blend-mode on the same element produced a ghosted double-render. */}
+      {/* Enormous wordmark. Capped near the PNG's native 888px width so it
+          stays sharp on large screens. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[10%] flex justify-center px-4 drop-shadow-[0_8px_40px_rgba(0,0,0,0.55)] sm:bottom-[12%]">
         <LogoMark
-          priority
-          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 78vw, 62vw"
-          className="aspect-[16/9] w-[92vw] max-w-[1200px] sm:w-[78vw] lg:w-[62vw]"
+          preload
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 78vw, (max-width: 1450px) 62vw, 900px"
+          className="w-[92vw] max-w-[900px] sm:w-[78vw] lg:w-[62vw]"
         />
       </div>
     </section>

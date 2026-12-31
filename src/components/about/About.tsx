@@ -13,7 +13,7 @@ export function About() {
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink-2">
           <Image
             src="/images/press/portrait-1.jpg"
-            alt="Portrait of CAV"
+            alt="Portrait of NICK CAV"
             fill
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="object-cover object-top grayscale-[0.55] contrast-125 brightness-75"
@@ -34,7 +34,7 @@ export function About() {
           <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden bg-ink-2">
             <Image
               src="/images/press/achievement-1.jpg"
-              alt="CAV raising the trophy after winning Red Bull Turn It Up"
+              alt="NICK CAV raising the trophy after winning Red Bull Turn It Up"
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover object-[50%_25%]"

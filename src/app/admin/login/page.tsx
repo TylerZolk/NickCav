@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-ink px-4">
       <form onSubmit={handleSubmit} className="w-full max-w-sm">
-        <h1 className="text-display text-3xl text-bone">CAV ADMIN</h1>
+        <h1 className="text-display text-3xl text-bone">NICK CAV ADMIN</h1>
         <p className="text-tag mt-2 text-xs text-bone-dim">ENTER PASSWORD TO CONTINUE</p>
 
         <input

@@ -35,7 +35,9 @@ const jobs = [
 
 // Logo is a small, alpha-transparent graphic, not a photo — keep it at full
 // source resolution and lossless, rather than the lossy photo pipeline above.
-const logoJob = { src: 'CavlogoChrome (2).PNG', dest: 'images/logo/cav-logo-chrome.png' };
+// The transparent margin is trimmed so the mark fills its box; if the trimmed
+// size changes, update the aspect ratio in src/components/ui/LogoMark.tsx.
+const logoJob = { src: 'nick-cav-tape.png', dest: 'images/logo/nick-cav-tape.png' };
 
 async function run() {
   for (const job of jobs) {
@@ -54,7 +56,7 @@ async function run() {
   const logoSrc = path.join(SRC, logoJob.src);
   const logoDest = path.join(PUBLIC, logoJob.dest);
   fs.mkdirSync(path.dirname(logoDest), { recursive: true });
-  await sharp(logoSrc).rotate().png({ compressionLevel: 9 }).toFile(logoDest);
+  await sharp(logoSrc).rotate().trim().png({ compressionLevel: 9 }).toFile(logoDest);
   const { size } = fs.statSync(logoDest);
   const meta = await sharp(logoDest).metadata();
   console.log(`${logoJob.dest}  ${(size / 1024).toFixed(0)}KB  ${meta.width}x${meta.height}`);

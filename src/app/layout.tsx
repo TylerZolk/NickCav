@@ -19,9 +19,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "CAV — DJ / Producer",
+  title: "NICK CAV — DJ / Producer",
   description:
-    "CAV is a Columbia based DJ and producer. Show dates, releases, and media.",
+    "NICK CAV is a Columbia based DJ and producer. Show dates, releases, and media.",
 };
 
 export default function RootLayout({

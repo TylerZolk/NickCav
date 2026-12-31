@@ -15,7 +15,7 @@ export interface SiteCopy {
 
 // Placeholder copy — replace bio, city, and highlights with the real details.
 export const site: SiteCopy = {
-  artistName: "CAV",
+  artistName: "NICK CAV",
   tagline: "DJ / PRODUCER",
   baseCity: "BASED IN COLUMBIA, SC",
   navItems: [
@@ -26,7 +26,7 @@ export const site: SiteCopy = {
     { id: "contact", label: "CONTACT", href: "#contact" },
   ],
   aboutBio:
-    "CAV builds sets like blackouts — full-room, low-end-first, no soft landings. Cut his teeth on Columbia bar nights and campus stages, now carrying that same intensity to club shows and weekly residencies across the Southeast. Recent output leans into distorted bass design and vocal chops pulled from analog tape.",
+    "NICK CAV builds sets like blackouts — full-room, low-end-first, no soft landings. Cut his teeth on Columbia bar nights and campus stages, now carrying that same intensity to club shows and weekly residencies across the Southeast. Recent output leans into distorted bass design and vocal chops pulled from analog tape.",
   aboutHighlights: [
     "Red Bull Turn It Up — Champion",
     "TLC Tuesdays",
