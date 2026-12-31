@@ -16,6 +16,7 @@
   --color-id-red: #b01e2e;
   --color-id-text: #14171c;
   --font-id: var(--font-public-sans), system-ui, sans-serif;
+  --font-id-script: var(--font-kaushan-script), cursive;
   --font-id-mono: var(--font-overpass-mono), ui-monospace, monospace;
 
   --font-display: var(--font-anton), "Arial Narrow", sans-serif;

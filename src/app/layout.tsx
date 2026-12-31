@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Anton, Overpass_Mono, Public_Sans, Space_Grotesk } from "next/font/google";
+import { Anton, Kaushan_Script, Overpass_Mono, Public_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MotionPrefsProvider } from "@/lib/motion-prefs";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
+  subsets: ["latin"],
+});
+
+// Sets the state name on the card.
+const kaushanScript = Kaushan_Script({
+  variable: "--font-kaushan-script",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -42,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${publicSans.variable} ${overpassMono.variable} ${anton.variable} ${spaceGrotesk.variable}`}
+      className={`${publicSans.variable} ${kaushanScript.variable} ${overpassMono.variable} ${anton.variable} ${spaceGrotesk.variable}`}
     >
       <body className="min-h-screen bg-ink text-bone antialiased">
         <MotionPrefsProvider>{children}</MotionPrefsProvider>

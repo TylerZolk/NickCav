@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { idCard, sections, type SectionId } from "@/data/idCard";
 import type { TourDate } from "@/data/tourDates";
-import { Backdrop, GoldRecord, KeystoneBadge } from "./SecurityPrint";
+import { Backdrop, GoldRecord, KeystoneBadge, StateName } from "./SecurityPrint";
 
 const CUTOUT = "/images/id/nick-id-cutout.webp";
 
@@ -77,13 +77,12 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
       <Backdrop record className="-z-10" />
 
       <div className="flex h-full flex-col px-[4.4cqw] pb-[3.4cqw] pt-[5cqw] md:block md:p-0">
-        <p className="flex h-[11cqw] w-[62cqw] items-center justify-center bg-id-navy text-[8.4cqw] font-extrabold leading-none tracking-[-0.02em] text-[#fff6df] md:absolute md:left-[4.4cqw] md:top-[4.3cqw] md:h-[7.4cqw] md:w-[40cqw] md:text-[5.5cqw]">
-          {idCard.state}
+        <StateName name={idCard.state} className="w-[64cqw] md:absolute md:left-[4.4cqw] md:top-[4.1cqw] md:w-[40cqw]" />
+        <p className="mt-[1.2cqw] flex w-[64cqw] justify-between text-[3.5cqw] font-bold text-id-navy md:absolute md:left-[4.4cqw] md:top-[11.8cqw] md:mt-0 md:w-[40cqw] md:text-[1.75cqw]">
+          <span>{idCard.website}</span>
+          <span>{idCard.city}</span>
         </p>
-        <p className="mt-[1.2cqw] text-[3.3cqw] font-bold text-id-navy md:absolute md:right-[55.6cqw] md:top-[11.9cqw] md:mt-0 md:text-[1.65cqw]">
-          {idCard.shortNotice}
-        </p>
-        <p className="mt-[2cqw] text-[7cqw] font-extrabold uppercase leading-none text-id-navy md:absolute md:right-[4.4cqw] md:top-[3.9cqw] md:mt-0 md:text-[4.05cqw]">
+        <p className="mt-[2.6cqw] text-[7cqw] font-extrabold uppercase leading-none text-id-navy md:absolute md:right-[4.4cqw] md:top-[3.9cqw] md:mt-0 md:text-[4.05cqw]">
           {idCard.title}
         </p>
         <GoldRecord className="absolute right-[4.4cqw] top-[4.6cqw] w-[13cqw] md:right-[4.6cqw] md:top-[10.2cqw] md:w-[7.2cqw]" />
@@ -103,9 +102,6 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
               sizes="(max-width: 767px) 48vw, 400px"
               className="origin-[50%_30%] scale-[1.24] object-cover object-top"
             />
-            <span className="absolute bottom-[1.6cqw] left-[1cqw] rotate-180 text-[4.2cqw] font-extrabold uppercase leading-none tracking-[0.02em] text-white [writing-mode:vertical-rl] md:bottom-[1cqw] md:left-[0.7cqw] md:text-[2.7cqw]">
-              Parody
-            </span>
             <span className="absolute bottom-0 right-0 bg-white/90 px-2 py-1 leading-tight transition-colors group-hover:bg-white">
               <Destination to="media" />
             </span>
@@ -127,7 +123,7 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
           </div>
         </div>
 
-        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[31.6cqw] md:mt-0 md:w-[45cqw] md:gap-[0.35cqw]">
+        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[31.6cqw] md:mt-0 md:w-[45cqw] md:gap-[0.8cqw]">
           <Row code="4b" label="Next show" size="md" to="shows">
             {nextShow ? (
               <>
@@ -145,9 +141,6 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
           </Row>
           <Row code="9a" label="End" size="sm">
             {idCard.endorsement}
-          </Row>
-          <Row code="12" label="Restr" size="sm">
-            {idCard.restriction}
           </Row>
         </div>
 

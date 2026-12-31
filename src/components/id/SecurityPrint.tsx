@@ -34,8 +34,6 @@ const ROSETTE = Array.from({ length: 6 }, (_, ring) =>
   }).join("") + "Z",
 );
 
-const FINE_PRINT = "PARODY · NOT A VALID ID · NICK CAV · ".repeat(14);
-
 /** Pastel shards bursting out from behind the record. */
 const BURST_COLORS = ["#f4b9b6", "#b5dcef", "#f8e6b0", "#f1c4d2", "#c6e6ee", "#fbeed0"];
 const BURST_ANGLES = seededValues("nick-cav-burst", 18, -5, 5).map((jitter, i) => i * 20 + jitter);
@@ -51,8 +49,7 @@ const BURST = BURST_ANGLES.map((from, i) => {
 const KEYSTONE = "M3 8H97L89 36H81L76 94H24L19 36H11Z";
 
 /** Card background, drawn for this site: pastel burst, fine waves, ridges,
- * and a faint record. The fine print says it's a parody, so the artwork can't be
- * reused without it. */
+ * and a faint record. */
 export function Backdrop({ className = "", record = false }: { className?: string; record?: boolean }) {
   return (
     <svg
@@ -87,13 +84,6 @@ export function Backdrop({ className = "", record = false }: { className?: strin
           ))}
         </g>
       ))}
-      <g fill="#1f3a7a" fillOpacity="0.3" fontSize="7" fontWeight="600">
-        {[404, 481, 573, 623].map((y, i) => (
-          <text key={y} x={i * -46} y={y}>
-            {FINE_PRINT}
-          </text>
-        ))}
-      </g>
       {record && (
         <g fill="none" stroke="url(#record-ink)" strokeOpacity="0.5">
           {ROSETTE.map((d) => (
@@ -105,6 +95,40 @@ export function Backdrop({ className = "", record = false }: { className?: strin
           <circle cx="722" cy="262" r="8" strokeWidth="2.4" />
         </g>
       )}
+    </svg>
+  );
+}
+
+/** State name in cream script, breaking out of a navy bar. */
+export function StateName({ name, className = "" }: { name: string; className?: string }) {
+  return (
+    <svg role="img" aria-label={name} viewBox="0 0 405 76" className={`overflow-visible ${className}`}>
+      <defs>
+        <linearGradient id="state-bar" x1="0" x2="1">
+          <stop offset="0" stopColor="#1a2c62" />
+          <stop offset="1" stopColor="#24478a" />
+        </linearGradient>
+        <linearGradient id="state-ink" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0.2" stopColor="#fffaf0" />
+          <stop offset="0.8" stopColor="#f3dfae" />
+        </linearGradient>
+      </defs>
+      <rect width="405" height="76" fill="url(#state-bar)" />
+      <text
+        x="9"
+        y="63"
+        textLength="387"
+        lengthAdjust="spacingAndGlyphs"
+        fontSize="86"
+        fill="url(#state-ink)"
+        stroke="#121f47"
+        strokeWidth="7"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        className="font-id-script"
+      >
+        {name}
+      </text>
     </svg>
   );
 }
