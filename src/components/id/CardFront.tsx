@@ -11,25 +11,28 @@ const SIZE = {
   sm: "text-[3.7cqw] md:text-[2.05cqw]",
 };
 
-function Destination({ to }: { to: SectionId }) {
+const sectionLabel = (id: SectionId) => sections.find((s) => s.id === id)?.label;
+
+function Destination({ label, external = false }: { label?: string; external?: boolean }) {
   return (
     <span className="inline-flex items-baseline gap-1 whitespace-nowrap text-[max(13px,1.45cqw)] font-bold text-id-red underline decoration-1 underline-offset-[3px] group-hover:decoration-2">
-      {sections.find((s) => s.id === to)?.label}
+      {label}
       <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-        →
+        {external ? "↗" : "→"}
       </span>
     </span>
   );
 }
 
 /** One printed line: grey field number, navy label, black value. With `to` it's
- * a link that flips the card. */
+ * a link that flips the card; with `external` it opens another site. */
 function Row({
   code,
   label,
   srLabel,
   size,
   to,
+  external,
   children,
 }: {
   code: string;
@@ -37,6 +40,7 @@ function Row({
   srLabel?: string;
   size: keyof typeof SIZE;
   to?: SectionId;
+  external?: { href: string; label: string };
   children: React.ReactNode;
 }) {
   const body = (
@@ -48,20 +52,22 @@ function Row({
         {srLabel && <span className="sr-only">{srLabel}</span>}
         {label && <span className="text-[max(11px,1.75cqw)] font-bold uppercase text-id-navy">{label}:</span>}
         <span className={`font-bold uppercase leading-[1.08] ${SIZE[size]}`}>{children}</span>
-        {to && (
+        {(to || external) && (
           <span className="ml-auto pl-2 md:ml-[0.6cqw] md:pl-0">
-            <Destination to={to} />
+            <Destination label={to ? sectionLabel(to) : external?.label} external={!to} />
           </span>
         )}
       </span>
     </>
   );
   const layout = "flex items-baseline gap-[1.4cqw] md:gap-[0.5cqw]";
-  if (!to) return <div className={layout}>{body}</div>;
+  if (!to && !external) return <div className={layout}>{body}</div>;
+  const link = to
+    ? { href: `#${to}`, "data-opens": to }
+    : { href: external?.href, target: "_blank", rel: "noopener noreferrer" };
   return (
     <a
-      href={`#${to}`}
-      data-opens={to}
+      {...link}
       className={`group -mr-1 rounded-[4px] py-[1.7cqw] pr-1 outline-id-navy transition-colors hover:bg-white/75 focus-visible:bg-white/75 focus-visible:outline-2 md:py-[0.5cqw] ${layout}`}
     >
       {body}
@@ -103,7 +109,7 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
               className="origin-[50%_30%] scale-[1.24] object-cover object-top"
             />
             <span className="absolute bottom-0 right-0 bg-white/90 px-2 py-1 leading-tight transition-colors group-hover:bg-white">
-              <Destination to="media" />
+              <Destination label={sectionLabel("media")} />
             </span>
           </a>
 
@@ -117,13 +123,10 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
             <Row code="2" srLabel="First name:" size="lg" to="about">
               {idCard.firstName}
             </Row>
-            <Row code="8" srLabel="Home:" size="sm">
-              {idCard.home}
-            </Row>
           </div>
         </div>
 
-        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[31.6cqw] md:mt-0 md:w-[45cqw] md:gap-[0.8cqw]">
+        <div className="mt-[2cqw] flex flex-col gap-[0.9cqw] md:absolute md:left-[33.4cqw] md:top-[29.8cqw] md:mt-0 md:w-[45cqw] md:gap-[0.8cqw]">
           <Row code="4b" label="Next show" size="md" to="shows">
             {nextShow ? (
               <>
@@ -139,8 +142,9 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
           <Row code="9" label="Class" size="sm">
             {idCard.class}
           </Row>
-          <Row code="9a" label="End" size="sm">
-            {idCard.endorsement}
+          <Row code="9a" label="Latest" size="sm" external={{ href: idCard.latestTrack.url, label: "SoundCloud" }}>
+            {idCard.latestTrack.title}
+            <span className="block">{idCard.latestTrack.credit}</span>
           </Row>
         </div>
 
