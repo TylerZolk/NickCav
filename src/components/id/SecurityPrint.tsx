@@ -42,7 +42,7 @@ export function Guilloche({ className = "" }: { className?: string }) {
   );
 }
 
-/** Agency seal: a guilloche rosette around a record. */
+/** Official-looking seal: a guilloche rosette around a record. */
 export function Seal({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" className={className}>

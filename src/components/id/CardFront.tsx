@@ -68,12 +68,9 @@ export function CardFront({ nextShow }: { nextShow: TourDate | null }) {
 
       <header className="flex items-center gap-[2.4cqw] px-[4cqw] pt-[4cqw] md:gap-[1.4cqw] md:px-[3cqw] md:pt-[1.9cqw]">
         <Seal className="w-[13cqw] shrink-0 text-id-navy md:w-[8cqw]" />
-        <div className="text-id-navy">
-          <p className="text-[max(11px,3.4cqw)] font-semibold uppercase leading-none md:text-[1.75cqw]">{idCard.agency}</p>
-          <p className="mt-[1cqw] text-[9.2cqw] font-black uppercase leading-[0.9] tracking-[-0.02em] md:mt-[0.5cqw] md:text-[5.4cqw]">
-            {idCard.title}
-          </p>
-        </div>
+        <p className="text-[10.6cqw] font-black uppercase leading-none tracking-[-0.02em] text-id-navy md:text-[6.6cqw]">
+          {idCard.title}
+        </p>
         <GoldRecord className="ml-auto w-[10cqw] shrink-0 md:w-[5.6cqw]" />
       </header>
 

@@ -9,10 +9,9 @@ export const sections = [
 
 export type SectionId = (typeof sections)[number]["id"];
 
-// The agency is made up on purpose: the card should look official without
-// copying any real government's ID.
+// No issuing agency on purpose: the card should look official without copying
+// any real government's ID.
 export const idCard = {
-  agency: "Department of Low End",
   title: "DJ License",
   lastName: "Cav",
   firstName: "Nick",
