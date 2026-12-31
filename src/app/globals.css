@@ -36,14 +36,10 @@ html {
   }
 }
 
-/* ID card homepage: the mottled blue backdrop of a license photo */
+/* ID card homepage: the card on plain black */
 html:has(.id-site),
 body:has(.id-site) {
-  background: #3f78a8;
-}
-
-.id-site {
-  background: radial-gradient(ellipse 75% 70% at 50% 42%, #7fadd0 0%, #4f88b6 48%, #2f6594 100%);
+  background: #000;
 }
 
 .id-site ::selection {

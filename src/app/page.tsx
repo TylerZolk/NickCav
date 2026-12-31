@@ -4,7 +4,7 @@ import { getShows } from "@/lib/shows";
 
 export const revalidate = 3600;
 
-export const viewport: Viewport = { themeColor: "#3f78a8" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default async function Home() {
   // Compare against the date on the East Coast, so tonight's show stays listed.

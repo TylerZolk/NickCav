@@ -108,7 +108,7 @@ export function IdSite({ shows }: { shows: TourDate[] }) {
           >
             <div
               inert={flipped}
-              className={`${FACE} relative self-start [transform:translateZ(0.02px)] shadow-[0_24px_60px_-12px_rgba(8,28,50,0.6)] md:h-full md:min-h-0`}
+              className={`${FACE} relative self-start [transform:translateZ(0.02px)] md:h-full md:min-h-0`}
             >
               <CardFront nextShow={shows[0] ?? null} />
               {/* Holographic laminate: shifts as the card tilts */}
@@ -127,7 +127,7 @@ export function IdSite({ shows }: { shows: TourDate[] }) {
             {/* While hidden, the back is taken out of flow so it can't stretch the card */}
             <div
               inert={!flipped}
-              className={`${FACE} shadow-[0_24px_60px_-12px_rgba(8,28,50,0.6)] [transform:rotateY(180deg)_translateZ(0.02px)] md:h-full md:min-h-0 ${
+              className={`${FACE} [transform:rotateY(180deg)_translateZ(0.02px)] md:h-full md:min-h-0 ${
                 flipped ? "relative" : "absolute inset-0"
               }`}
             >
