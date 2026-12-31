@@ -17,6 +17,9 @@ const jobs = [
   { src: 'DSC03749.jpg', dest: 'images/press/portrait-1.jpg', maxDim: 1600, quality: 85 },
   { src: 'IMG_6743.jpg', dest: 'images/press/achievement-1.jpg', maxDim: 1800, quality: 85 },
 
+  // ID card portrait, cropped to head and shoulders like an ID photo
+  { src: 'nick-id-portrait.jpg', dest: 'images/id/nick-id-portrait.jpg', maxDim: 1500, quality: 86, extract: { left: 340, top: 270, width: 1400, height: 1750 } },
+
   // Featured release cover art
   { src: 'Screenshot 2026-07-21 194514.png', dest: 'images/releases/up-up-and-away.jpg', maxDim: 1400, quality: 88 },
 
@@ -44,8 +47,9 @@ async function run() {
     const srcPath = path.join(SRC, job.src);
     const destPath = path.join(PUBLIC, job.dest);
     fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    await sharp(srcPath)
-      .rotate()
+    const image = sharp(srcPath).rotate();
+    if (job.extract) image.extract(job.extract);
+    await image
       .resize({ width: job.maxDim, height: job.maxDim, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: job.quality, progressive: true, mozjpeg: true })
       .toFile(destPath);

@@ -15,7 +15,7 @@ export default async function Home() {
 
   return (
     <main>
-      <Hero />
+      <Hero nextShow={nextShow} />
       <NextShow show={nextShow} />
       <TourList shows={shows} />
       <MusicSection />
